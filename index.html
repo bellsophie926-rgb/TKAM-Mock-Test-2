@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKAM Semester 2 Final Mock Test - SET 2</title>
+    <style>
+        :root {
+            --primary: #8B5CF6; 
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 50px;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 15px 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-top h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .score-display {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+        .progress-container {
+            width: 100%;
+            background-color: #E5E7EB;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .question-number {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: #F9FAFB;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            text-align: left;
+            color: var(--text-main);
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #F5F3FF;
+            border-color: #DDD6FE;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+        .option-btn.correct {
+            background-color: #ECFDF5;
+            border-color: var(--success);
+            color: #065F46;
+            font-weight: bold;
+        }
+        .option-btn.incorrect {
+            background-color: #FEF2F2;
+            border-color: var(--danger);
+            color: #991B1B;
+        }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #F8FAFC;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            display: none;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            animation: slideDown 0.3s ease-out forwards;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .explanation strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+        #final-result {
+            display: none;
+            background: linear-gradient(135deg, var(--primary), #6366F1);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        #final-result h2 { margin: 0 0 10px 0; font-size: 2rem; }
+        #final-result p { font-size: 1.25rem; margin: 0; opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <h1>TKAM Semester 2 Final - Mock Test (SET 2)</h1>
+            <div class="score-display">Score: <span id="score">0</span> / 50</div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div style="text-align: right; font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">
+            Progress: <span id="answered-count">0</span> / 50 completed
+        </div>
+    </header>
+
+    <div class="container" id="quiz-container">
+    </div>
+    
+    <div class="container">
+        <div id="final-result">
+            <h2>Set 2 Complete!</h2>
+            <p>Your Final Score: <span id="final-score-val"></span>%</p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [{"q": "The story takes place during the Great Depression. What event marked the beginning of this economic crisis in 1929?", "options": ["The Montgomery Bus Boycott", "The Stock Market Crash", "The start of World War II", "The Scottsboro Trials"], "answer": 1, "explanation": "According to the KWL chart from the Pre-Reading Guide, the Great Depression started in 1929 with the stock market crash, leading to bank failures and widespread poverty."}, {"q": "What was the primary purpose of the 'Jim Crow laws' in the 1930s South as discussed in the Pre-Reading Guide?", "options": ["To provide equal economic opportunities for all citizens.", "To promote white supremacy while deliberately stifling Black progress.", "To encourage integrated schools and neighborhoods.", "To enforce strict banking regulations during the Depression."], "answer": 1, "explanation": "The Pre-Reading Guide explicitly states that Jim Crow laws 'were designed to promote white supremacy while deliberately stifling Black progress.'"}, {"q": "The KWL chart mentions the 19th Amendment. What historical right did this amendment grant in 1920?", "options": ["The right to a fair trial.", "The abolition of slavery.", "Women's right to vote.", "The right to attend integrated schools."], "answer": 2, "explanation": "The KWL chart notes: 'Women were not allowed to vote before the 19th Amendment (1920)'."}, {"q": "While TKAM is set in the 1930s, the Civil Rights Movement, which heavily influenced the novel's reception, primarily occurred during which decades?", "options": ["1920s-1930s", "1950s-1960s", "1880s-1890s", "1970s-1980s"], "answer": 1, "explanation": "The KWL chart states that the Civil Rights Movement 'Happened mainly in the 1950s\u20131960s'."}, {"q": "Miss Maudie states, 'Mockingbirds don\u2019t do one thing but make music for us to enjoy.' What literary device does the mockingbird primarily represent in the novel?", "options": ["Foreshadowing", "Flashback", "Symbolism", "Irony"], "answer": 2, "explanation": "The mockingbird is the central symbol of the novel, representing innocence and people who do no harm but are destroyed by society (like Tom Robinson and Boo Radley)."}, {"q": "Jem is confused by his teacher's hypocrisy, asking: 'How can you hate Hitler an\u2019 then turn around and be ugly about folks right at home?' What literary device does this situation highlight?", "options": ["Foreshadowing", "Irony", "Allusion", "Simile"], "answer": 1, "explanation": "This is a classic example of situational irony and social commentary; Miss Gates condemns Hitler's prejudice abroad but practices racial prejudice in Maycomb."}, {"q": "The entire narrative of To Kill a Mockingbird begins with an older Scout reflecting on the events leading up to Jem breaking his arm. This structure makes the novel a massive:", "options": ["Flashback", "Foreshadowing", "Metaphor", "Hyperbole"], "answer": 0, "explanation": "The point of view (first-person retrospect) means the entire novel operates as a flashback to Scout's childhood."}, {"q": "Atticus says, 'The one thing that doesn\u2019t abide by majority rule is a person\u2019s conscience.' This quote serves as a piece of:", "options": ["Foreshadowing", "Social commentary/criticism", "Irony", "Flashback"], "answer": 1, "explanation": "This quote is a sharp social criticism, pushing back against Maycomb's racist majority and highlighting individual moral responsibility."}, {"q": "Bob Ewell's vow to get revenge on Atticus ('One down and about two more to go') is an example of:", "options": ["Flashback", "Foreshadowing", "Symbolism", "Personification"], "answer": 1, "explanation": "Bob Ewell's threats foreshadow the climax of the novel where he attacks Jem and Scout."}, {"q": "Identify the figure of speech in this phrase from Atticus's closing argument: 'putting a man's life at stake'.", "options": ["Simile", "Personification", "Figurative Language (Idiom/Metaphor)", "Allusion"], "answer": 2, "explanation": "Alina's annotations highlight 'putting a man's life at stake' as figurative language, meaning risking his life rather than literally tying him to a wooden stake."}, {"q": "Which of the following is true about Miss Rachel Haverford based on the Character Chart?", "options": ["She is the neighborhood gossip who spreads rumors.", "She is Dill's aunt, kind but sometimes dramatic.", "She is the strict school teacher from out of town.", "She is the elderly neighbor fighting a morphine addiction."], "answer": 1, "explanation": "The Character Chart defines Miss Rachel Haverford as Dill\u2019s aunt, neighbor of the Finches, kind but sometimes dramatic."}, {"q": "According to the Character Chart, who is the reclusive neighbor that is 'misunderstood by the town' but 'secretly kind and protective'?", "options": ["Mr. Dolphus Raymond", "Mr. Avery", "Boo Radley", "Judge Taylor"], "answer": 2, "explanation": "The Character Chart explicitly defines Boo Radley as a reclusive neighbor, misunderstood by the town, but secretly kind and protective (gave them soap dolls)."}, {"q": "Which character fits into the world of Maycomb 'like a hand into a glove', showing they perfectly adhere to the town's traditional, rigid social structures?", "options": ["Miss Maudie Atkinson", "Calpurnia", "Aunt Alexandra", "Scout Finch"], "answer": 2, "explanation": "The Chapter 12-13 Figurative Language guide explicitly uses Aunt Alexandra for this simile, showing she belonged in Maycomb perfectly, unlike Jem and Scout."}, {"q": "Who is the practical and decent Sheriff of Maycomb?", "options": ["Heck Tate", "Judge Taylor", "Mr. Gilmer", "Dolphus Raymond"], "answer": 0, "explanation": "The Character Chart defines Heck Tate as the Sheriff of Maycomb, who is practical and decent, and protects Boo at the end."}, {"q": "Who says: 'Until I feared I would lose it, I never loved to read. One does not love breathing.'?", "options": ["Jem Finch", "Miss Maudie", "Scout Finch", "Atticus Finch"], "answer": 2, "explanation": "The Character Chart attributes this quote to Scout, illustrating her intelligence and natural relationship with reading."}, {"q": "Who says: 'I think there\u2019s just one kind of folks. Folks.'?", "options": ["Atticus Finch", "Scout Finch", "Miss Maudie", "Calpurnia"], "answer": 1, "explanation": "Scout says this, revealing her innocent and egalitarian view of people before society's prejudices corrupt her, as listed in her Character Details."}, {"q": "Who says: 'It\u2019s like bein\u2019 a caterpillar in a cocoon'?", "options": ["Dill Harris", "Jem Finch", "Tom Robinson", "Boo Radley"], "answer": 1, "explanation": "Jem Finch says this to describe his sheltered childhood in Maycomb, before the harsh realities of the trial forced him to mature."}, {"q": "Who says: 'Don\u2019t matter who they are, anybody sets foot in this house\u2019s yo\u2019 comp\u2019ny'?", "options": ["Aunt Alexandra", "Miss Maudie", "Calpurnia", "Miss Rachel"], "answer": 2, "explanation": "Calpurnia says this to teach Scout a strict lesson in manners and egalitarian respect after Scout criticizes Walter Cunningham's eating habits."}, {"q": "Who says: 'I\u2019m little but I\u2019m old.'?", "options": ["Scout Finch", "Dill Harris", "Jem Finch", "Burris Ewell"], "answer": 1, "explanation": "Dill says this to introduce himself to Jem and Scout, showing his imaginative and slightly boastful personality."}, {"q": "Who says: 'Cry about the simple hell people give other people.'?", "options": ["Atticus Finch", "Heck Tate", "Dolphus Raymond", "Tom Robinson"], "answer": 2, "explanation": "Dolphus Raymond says this to Dill outside the courthouse, highlighting his deep understanding of society's hypocrisy and cruelty."}, {"q": "Who says: 'Let the dead bury the dead.'?", "options": ["Heck Tate", "Atticus Finch", "Judge Taylor", "Reverend Sykes"], "answer": 0, "explanation": "Heck Tate says this at the end of the novel to justify not exposing Boo Radley to public scrutiny after Bob Ewell's death."}, {"q": "According to the 'Topic vs. Theme' study guide, what is the third step in creating a theme statement?", "options": ["Identify the topics that are present in the literary work.", "Come up with a sentence explaining HOW that topic is present.", "From what the character(s) has/have learned/experienced, create a theme statement.", "Find a specific quote to match the one-word topic."], "answer": 2, "explanation": "Step 3 is explicitly defined as: 'From what the character(s) has/have learned/experienced, create a theme statement'."}, {"q": "Which of the following violates the rules of writing a good Theme Statement according to the guide?", "options": ["It must be a complete sentence.", "It relates to the real world/society.", "It directly references specific characters in the text.", "It avoids being didactic/preachy."], "answer": 2, "explanation": "The guide states that a theme statement 'Relates to but does NOT reference the text' (meaning it should not mention specific character names like Atticus or Scout)."}, {"q": "In his closing argument, Atticus describes the idea that 'all Negroes are basically immoral beings, that all Negro men are not to be trusted around our women' as what?", "options": ["An undeniable truth of the South.", "A rigid and time-honored code.", "An evil assumption associated with minds of their caliber.", "A minute sifting of complicated facts."], "answer": 2, "explanation": "Alina's annotations highlight this quote: 'the evil assumption\u2014that all Negroes lie, that all Negroes are basically immoral beings... an assumption that one associates with minds of their calibre.'"}, {"q": "What rhetorical device is Atticus using when he says: 'that all Negroes lie, that all Negroes are basically immoral beings, that all Negro men are not to be trusted...'?", "options": ["Repetition (to emphasize the absurdity of the racist stereotype)", "Simile", "Ethos", "Historical Allusion"], "answer": 0, "explanation": "Alina specifically notes 'Repetition' in the margin next to the repeated phrase 'that all Negroes...', used to emphasize the widespread and false nature of these racist assumptions."}, {"q": "Atticus says the state has relied upon the testimony of two witnesses whose evidence 'has been flatly contradicted by the defendant.' Which rhetorical appeal is this?", "options": ["Pathos (appeal to emotion)", "Ethos (appeal to ethics)", "Logos (appeal to logic)", "Mythos (appeal to tradition)"], "answer": 2, "explanation": "Pointing out the lack of evidence and contradictions in witness testimony is a logical argument (Logos)."}, {"q": "Atticus says to the jury: 'A court is only as sound as its jury, and a jury is only as sound as the men who make it up.' What is his rhetorical goal here?", "options": ["To insult the jury's intelligence.", "To build Ethos by appealing to the personal moral integrity and duty of each individual juror.", "To threaten them with legal action if they vote guilty.", "To use a metaphor about building construction."], "answer": 1, "explanation": "He is appealing to their ethics (Ethos), placing the integrity of the justice system directly onto their individual moral shoulders."}, {"q": "In Alina's rhetorical analysis notes, what does Atticus mean by 'minute sifting of complicated facts'?", "options": ["The case requires a microscope to see the evidence.", "The case takes very little time to judge.", "The case does NOT require a highly detailed analysis of complex evidence because it is straightforward ('black and white').", "The jury is too uneducated to understand facts."], "answer": 2, "explanation": "He states it requires NO minute sifting, highlighting his tone that the case is 'as simple as black and white'."}, {"q": "Why does Mayella Ewell strike out at her victim, according to Atticus's closing argument?", "options": ["Because Tom attacked her first.", "Because she was hired by Bob Ewell to do it.", "Because he is a daily reminder of what she did (tempted a Negro), and she must destroy the evidence of her offense.", "Because she wanted to steal from him."], "answer": 2, "explanation": "Atticus argues that Tom Robinson was a human being she must put away from her because 'he was her daily reminder of what she did... she must destroy the evidence of her offense.'"}, {"q": "Which of the following sentences correctly applies the capitalization rule for historical events and periods?", "options": ["The great depression caused widespread poverty across the United States.", "The Great Depression caused widespread poverty across the United States.", "the Great depression caused widespread poverty across the United States.", "The Great depression caused widespread poverty across the united states."], "answer": 1, "explanation": "The grammar guide requires capitalization for 'Historical events, period, special events.' 'Great Depression' and 'United States' must be fully capitalized."}, {"q": "Based on the capitalization rules for organizations and institutions, which sentence is correct?", "options": ["Atticus argued that the supreme court is the great leveler.", "Atticus argued that the Supreme Court is the great leveler.", "Atticus argued that the Supreme court is the great leveler.", "Atticus argued that the supreme Court is the great leveler."], "answer": 1, "explanation": "The rule explicitly states to capitalize 'Names of organizations, teams, businesses, institutions'. 'Supreme Court' is an institution."}, {"q": "Which of the following shows the CORRECT irregular comparative degree of the adverb 'well'?", "options": ["She sings more well than her sister.", "She sings most well than her sister.", "She sings better than her sister.", "She sings best than her sister."], "answer": 2, "explanation": "According to standard grammar rules for irregular forms (like 'good' -> 'better'), 'well' becomes 'better' in the comparative form."}, {"q": "Choose the correct positive degree for the following sentence: 'Earth is __________.'", "options": ["larger", "largest", "more large", "large"], "answer": 3, "explanation": "The Grammar Study Guide gives the explicit example of the Positive form: 'Earth is large' (modifies noun without comparison)."}, {"q": "Select the sentence that properly avoids a double negative.", "options": ["We don't have no library books.", "I could not hardly see Boo Radley in the dark.", "Scout couldn't scarcely believe the verdict.", "We don't have any library books."], "answer": 3, "explanation": "The guide provides 'We don't have any library books' as the exact correction for the double negative 'We don't have no library books.' 'Not hardly' and 'couldn't scarcely' are also double negatives."}, {"q": "According to the punctuation rules for abbreviations, which of the following is correct?", "options": ["Mr Quiggle is coming over.", "Mrs Hsu is coming over.", "Mr. Quiggle and Mrs. Hsu are coming over.", "Mr Quiggle. and Mrs Hsu. are coming over."], "answer": 2, "explanation": "The guide explicitly lists 'Mr. Quiggle' and 'Mrs. Hsu' with periods indicating abbreviations."}, {"q": "Identify the type of sentence and the correct end mark for: 'Don't let go of the wheel'", "options": ["Interrogative; question mark", "Declarative; period", "Imperative (with emphasis); exclamation mark", "Interjection; period"], "answer": 2, "explanation": "The guide uses 'Don't let go of the wheel!' as an example of an imperative sentence (with emphasis) that takes an exclamation mark."}, {"q": "Identify the type of sentence for: 'What is your phone number?'", "options": ["Declarative", "Exclamatory", "Interrogative", "Imperative"], "answer": 2, "explanation": "The guide defines this as an interrogative sentence, which uses a question mark."}, {"q": "Identify the figure of speech: 'The blood in my legs began to flow again, and I raised my head.'", "options": ["Simile", "Personification", "Hyperbole", "Allusion"], "answer": 2, "explanation": "The Chapter 12-13 guide classifies this as a hyperbole, emphasizing the numbness and relief of moving after sitting still for a long time."}, {"q": "Identify the figure of speech: 'Occasionally someone would return from Montgomery or Mobile with an outsider, but the result caused only a ripple in the quiet stream of family resemblance.'", "options": ["Metaphor", "Simile", "Hyperbole", "Irony"], "answer": 0, "explanation": "The guide classifies this as a metaphor, comparing the town's family connections to a quiet stream and outsiders to ripples."}, {"q": "What does Burris Ewell's appearance ('the filthiest human I had ever seen') indirectly reveal about his character?", "options": ["He is highly intelligent but eccentric.", "He comes from a neglected and very poor family.", "He plays sports all day.", "He is secretly wealthy but hides it."], "answer": 1, "explanation": "The Characterization guide notes his 'looks' (indirect characterization) reveal he comes from a neglected and very poor family."}, {"q": "What does Miss Caroline's reaction ('She began to cry') indirectly reveal about her?", "options": ["She is deeply empathetic to Scout's reading skills.", "She is inexperienced and easily overwhelmed.", "She is racist.", "She is physically ill."], "answer": 1, "explanation": "The Characterization guide notes this action shows she is inexperienced and easily overwhelmed by the difficult students in Maycomb."}, {"q": "One reason the novel is debated is its 'Limited Black Perspectives'. What does this mean according to the Controversy guide?", "options": ["There are no Black characters in the book.", "Black characters like Tom Robinson and Calpurnia are not developed as fully as white characters, and racism is viewed mainly through white eyes.", "The book was banned in Black communities.", "The author refused to write dialogue for Black characters."], "answer": 1, "explanation": "The guide explicitly states critics argue the story presents racism mainly through the eyes of white characters, and Black characters are not as fully developed."}, {"q": "In the Controversy guide, the 'Racist Language' section notes that the repeated use of racial slurs is intended to:", "options": ["Encourage students to use the words today.", "Reflect the racism of the time period.", "Provide comic relief.", "Make the book shorter."], "answer": 1, "explanation": "The guide states the language is included to 'reflect the racism of the time period,' though it remains upsetting for modern classrooms."}, {"q": "Which quote is attributed to Mayella Ewell in the Character Chart?", "options": ["'I got somethin\u2019 to say.'", "'Let the dead bury the dead.'", "'One down and about two more to go.'", "'It made me sick.'"], "answer": 0, "explanation": "The Character Chart lists 'I got somethin\u2019 to say' and 'He hit me' under Mayella Ewell."}, {"q": "Which quote is attributed to Bob Ewell in the Character Chart?", "options": ["'I felt right sorry for her.'", "'One down and about two more to go.'", "'If I\u2019ve told you once, I\u2019ve told you a thousand times\u2026'", "'There\u2019s some folks who don\u2019t eat like us.'"], "answer": 1, "explanation": "Bob Ewell seeks revenge after the trial and says, 'One down and about two more to go' according to the Chart."}, {"q": "Who says, 'I felt right sorry for her' during the trial, leading to outrage from the prosecution?", "options": ["Atticus Finch", "Tom Robinson", "Judge Taylor", "Heck Tate"], "answer": 1, "explanation": "Tom Robinson says this about Mayella Ewell, which violates the strict social codes of the Jim Crow South (a Black man feeling pity for a white woman)."}, {"q": "When Scout first gets in trouble with Miss Caroline, what does it reveal about Scout's background?", "options": ["She is already literate, causing conflict with the rigid school curriculum.", "She refuses to wear dresses.", "She stole Walter's lunch.", "She hit Miss Caroline with a ruler."], "answer": 0, "explanation": "The Exposition guide notes the conflict: Scout is different because she already knows how to read and write, clashing with the school system."}, {"q": "According to the Topic vs Theme chart, which of the following is a 'Topic' (The 'What')?", "options": ["Innocence is easily destroyed by hatred.", "Coming of age involves painful realizations.", "Loss of Innocence", "A person's conscience is their most valuable asset."], "answer": 2, "explanation": "A Topic is 1-2 words that represent 'The what', like 'Loss of Innocence'. The others are complete sentences (Themes)."}, {"q": "According to Atticus's closing argument, 'some people are smarter than others, some people have more opportunity because they\u2019re born with it, some men make more money than others'. In what ONE WAY does he say all men are created equal?", "options": ["In the eyes of God.", "In a United States court of law.", "In the public education system.", "In the voting booth."], "answer": 1, "explanation": "Atticus says: 'But there is one way in this country in which all men are created equal... that institution, gentlemen, is a court.'"}, {"q": "Which rhetorical appeal (Ethos, Logos, or Pathos) is Atticus using when he says: 'I am confident that you gentlemen will review without passion the evidence you have heard, come to a decision, and restore this defendant to his family'?", "options": ["Logos (focusing on hard evidence)", "Pathos (focusing on the word 'family')", "Ethos (appealing to their sense of honorable duty and confidence in their integrity)", "Mythos"], "answer": 2, "explanation": "Alina highlighted the end of the speech as appealing to their duty and integrity, establishing Ethos and transitioning into a passionate tone."}, {"q": "Based on the MLA citation guide, if you quote Scout saying 'I reckon I love you' on page 113, what is the correct format?", "options": ["Scout tells Uncle Jack, 'I reckon I love you' (113).", "Scout tells Uncle Jack, 'I reckon I love you.' (113)", "Scout tells Uncle Jack, \"I reckon I love you\" (113).", "Scout tells Uncle Jack, \"I reckon I love you.\" (113)"], "answer": 2, "explanation": "When not quoting dialogue within dialogue, standard MLA requires double quotes, parentheses for the page number, and the period on the outside: \"I reckon I love you\" (113)."}, {"q": "What grammar error is demonstrated here: 'We hardly got no sleep last night'?", "options": ["Missing end mark", "Double Negative", "Incorrect Superlative", "Capitalization error"], "answer": 1, "explanation": "'Hardly' and 'no' are both negative words. The study guide lists 'hardly' as a negative word, making this a double negative."}, {"q": "Choose the correctly capitalized sentence:", "options": ["Dill won five dollars in a beautiful child contest.", "Dill won five dollars in a Beautiful Child contest.", "Dill won Five Dollars in a beautiful child contest.", "Dill won Five dollars in a Beautiful child contest."], "answer": 1, "explanation": "The Exposition guide explicitly refers to it as the 'Beautiful Child contest'. Specific event/award titles must be capitalized."}];
+        
+        let score = 0;
+        let answered = 0;
+        
+        const container = document.getElementById('quiz-container');
+        const scoreEl = document.getElementById('score');
+        const answeredCountEl = document.getElementById('answered-count');
+        const progressBar = document.getElementById('progress-bar');
+        const finalResult = document.getElementById('final-result');
+        const finalScoreVal = document.getElementById('final-score-val');
+
+        // Render exactly 50 questions
+        const renderQuestions = questions.slice(0, 50);
+
+        renderQuestions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `q-card-${index}`;
+            
+            let optionsHtml = '';
+            q.options.forEach((opt, optIndex) => {
+                optionsHtml += `
+                    <button class="option-btn" id="btn-${index}-${optIndex}" onclick="handleSelect(${index}, ${optIndex})">
+                        ${String.fromCharCode(65 + optIndex)}. ${opt}
+                    </button>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="question-number">Question ${index + 1} of 50</div>
+                <div class="question-text">${q.q}</div>
+                <div class="options-grid" id="options-${index}">
+                    ${optionsHtml}
+                </div>
+                <div class="explanation" id="exp-${index}">
+                    <strong>Explanation:</strong> ${q.explanation}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        function handleSelect(qIndex, selectedOptIndex) {
+            const q = renderQuestions[qIndex];
+            const isCorrect = (selectedOptIndex === q.answer);
+            
+            const buttons = document.querySelectorAll(`#options-${qIndex} .option-btn`);
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (!isCorrect) {
+                document.getElementById(`btn-${qIndex}-${selectedOptIndex}`).classList.add('incorrect');
+            } else {
+                score++;
+                scoreEl.innerText = score;
+            }
+
+            document.getElementById(`exp-${qIndex}`).style.display = 'block';
+
+            answered++;
+            answeredCountEl.innerText = answered;
+            progressBar.style.width = `${(answered / 50) * 100}%`;
+
+            if (answered === 50) {
+                showFinalScore();
+            }
+        }
+        
+        function showFinalScore() {
+            finalResult.style.display = 'block';
+            const percentage = Math.round((score / 50) * 100);
+            finalScoreVal.innerText = percentage;
+            
+            setTimeout(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 500);
+        }
+    </script>
+</body>
+</html>
